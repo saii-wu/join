@@ -23,7 +23,7 @@ No keys or passwords live in this repo. The web app URL in `src/config.ts` is pu
 
 ## The sheet
 
-Owner: contactsolutionsaii@gmail.com. Share it only with the people who review applications.
+"SAII Applications" in the Google Drive of contactsolutionsaii@gmail.com. The backend lives inside it (Extensions → Apps Script). Share it only with the people who review applications, never with "anyone with the link".
 
 | Column | Filled by | Notes |
 |---|---|---|
@@ -56,6 +56,14 @@ git push                 # GitHub Actions tests, builds and publishes the page
 ```
 
 The deployment ID is in the Apps Script editor under Deploy → Manage deployments. Updating that deployment keeps the URL the same, so the page does not need to change.
+
+`clasp` needs a `.clasp.json` in the repo root. It is not committed, because it holds the sheet's ID and this repo is public. To get one: open the sheet, Extensions → Apps Script → Project Settings, copy the Script ID, and create the file:
+
+```json
+{ "scriptId": "<SCRIPT_ID>", "rootDir": "apps-script" }
+```
+
+You also need `npx clasp login` with the club account (or an account the script is shared with).
 
 ## Working on it
 

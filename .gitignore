@@ -4,3 +4,4 @@ dist/
 .DS_Store
 .clasprc.json
 .claude/settings.local.json
+.clasp.json
