@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Join SAII</title>
+    <meta name="description" content="Apply to SAII, the AI club at WU Vienna. Seven questions, two minutes, no CV." />
+    <meta name="theme-color" content="#F4F4F6" />
+    <meta property="og:title" content="Join SAII" />
+    <meta property="og:description" content="The AI club at WU Vienna. Seven questions, two minutes, no CV." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript">This form needs JavaScript. You can also apply by email: contactsolutionsaii@gmail.com</p>
+    </noscript>
+
+    <div class="app">
+      <header class="top">
+        <span class="logo" aria-label="SAII">SAI<span>I</span></span>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <p class="count" id="count"></p>
+      </header>
+
+      <main>
+        <form id="form" novalidate autocomplete="on">
+          <div class="hp" aria-hidden="true">
+            <label>Website <input name="website" id="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <section class="step" data-step="intro" aria-labelledby="h-intro">
+            <h1 id="h-intro" tabindex="-1">Join SAII.</h1>
+            <p class="lead">The AI club at WU Vienna. Seven questions, two minutes. No CV: show us what you’ve built instead.</p>
+            <ol class="how">
+              <li><span class="how-n">01</span>You answer seven quick questions.</li>
+              <li><span class="how-n">02</span>The Academy team reviews applications every week.</li>
+              <li><span class="how-n">03</span>You hear from us within 7 days.</li>
+            </ol>
+            <div class="resume" id="resume" hidden>
+              <p class="resume-text" id="resume-text">Welcome back. Your answers are still here.</p>
+              <button type="button" class="link" id="restart">Start over</button>
+            </div>
+          </section>
+
+          <section class="step" data-step="name" aria-labelledby="h-name" hidden>
+            <h2 id="h-name" tabindex="-1">What’s your name?</h2>
+            <p class="help">So we know who we’re talking to.</p>
+            <div class="field" data-field="firstName">
+              <label class="lbl" for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60" aria-describedby="err-firstName" />
+              <p class="err" id="err-firstName" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="lastName">
+              <label class="lbl" for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="60" aria-describedby="err-lastName" />
+              <p class="err" id="err-lastName" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="step" data-step="email" aria-labelledby="h-email" hidden>
+            <h2 id="h-email" tabindex="-1">Where can we reach you?</h2>
+            <p class="help">Your confirmation lands here in a minute. Use an inbox you actually check.</p>
+            <div class="field" data-field="email">
+              <label class="lbl" for="email">Email</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="254" placeholder="you@example.com" aria-describedby="err-email" />
+              <p class="err" id="err-email" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="step" data-step="university" aria-labelledby="h-university" hidden>
+            <h2 id="h-university" tabindex="-1">Where do you study?</h2>
+            <p class="help">Not on the list? Pick Other at the bottom.</p>
+            <fieldset class="group" data-field="university">
+              <legend class="sr">University</legend>
+              <div class="opts" id="uni-list"></div>
+              <p class="err" id="err-university" aria-live="polite"></p>
+            </fieldset>
+            <div class="field" data-field="universityOther" id="uni-other" hidden>
+              <label class="lbl" for="universityOther">Name of your university</label>
+              <input id="universityOther" name="universityOther" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="120" aria-describedby="err-universityOther" />
+              <p class="err" id="err-universityOther" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="step" data-step="level" aria-labelledby="h-level" hidden>
+            <h2 id="h-level" tabindex="-1">Which level, which semester?</h2>
+            <p class="help">Your current semester in your current programme.</p>
+            <fieldset class="group" data-field="level">
+              <legend class="lbl">Level</legend>
+              <div class="seg" id="level-list"></div>
+              <p class="err" id="err-level" aria-live="polite"></p>
+            </fieldset>
+            <fieldset class="group" data-field="semester">
+              <legend class="lbl">Semester</legend>
+              <div class="chips" id="semester-list"></div>
+              <p class="err" id="err-semester" aria-live="polite"></p>
+            </fieldset>
+          </section>
+
+          <section class="step" data-step="experience" aria-labelledby="h-experience" hidden>
+            <h2 id="h-experience" tabindex="-1">Show us what you’ve built.</h2>
+            <p class="help">A LinkedIn or GitHub link tells us more than a CV. No links yet? A few sentences work too.</p>
+            <div class="field" data-field="linkedin">
+              <label class="lbl" for="linkedin">LinkedIn</label>
+              <input id="linkedin" name="linkedin" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="300" placeholder="linkedin.com/in/yourname" aria-describedby="err-linkedin" />
+              <p class="err" id="err-linkedin" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="portfolio">
+              <label class="lbl" for="portfolio">GitHub or portfolio</label>
+              <input id="portfolio" name="portfolio" type="url" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="300" placeholder="github.com/yourname" aria-describedby="err-portfolio" />
+              <p class="err" id="err-portfolio" aria-live="polite"></p>
+            </div>
+            <p class="or" aria-hidden="true">or</p>
+            <div class="field" data-field="experience">
+              <label class="lbl" for="experience">Tell us in your own words</label>
+              <textarea id="experience" name="experience" rows="5" maxlength="1500" placeholder="Projects, jobs, hackathons, side quests. What did you build, study or ship?" aria-describedby="err-experience experience-count"></textarea>
+              <div class="field-foot">
+                <p class="err" id="err-experience" aria-live="polite"></p>
+                <span class="counter" id="experience-count">0/1500</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="step" data-step="interests" aria-labelledby="h-interests" hidden>
+            <h2 id="h-interests" tabindex="-1">What do you want to do in SAII?</h2>
+            <p class="help">Pick up to two. We’ll find the team that fits. <span class="mono-count" id="interest-count" aria-live="polite">0/2</span></p>
+            <fieldset class="group" data-field="interests">
+              <legend class="sr">What you want to do, up to two</legend>
+              <div class="opts" id="interest-list"></div>
+              <p class="err" id="err-interests" aria-live="polite"></p>
+            </fieldset>
+          </section>
+
+          <section class="step" data-step="consent" aria-labelledby="h-consent" hidden>
+            <h2 id="h-consent" tabindex="-1">Two boxes and you’re in.</h2>
+            <p class="help">Then we take it from here.</p>
+            <div class="group" data-field="consent">
+              <label class="opt check">
+                <input type="checkbox" name="consent" id="consent" aria-describedby="err-consent" />
+                <span class="opt-label">I agree that SAII stores my answers to review my application.</span>
+                <span class="mark" aria-hidden="true"></span>
+              </label>
+              <button type="button" class="link privacy-link" id="privacy-open">Read the privacy note</button>
+              <p class="err" id="err-consent" aria-live="polite"></p>
+            </div>
+            <div class="group" data-field="impatient">
+              <label class="opt check">
+                <input type="checkbox" name="impatient" id="impatient" aria-describedby="impatient-hint err-impatient" />
+                <span class="opt-label">I’m impatient on purpose.</span>
+                <span class="mark" aria-hidden="true"></span>
+              </label>
+              <p class="hint" id="impatient-hint">Straight from our mission.</p>
+              <p class="err" id="err-impatient" aria-live="polite"></p>
+            </div>
+            <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="step done" data-step="done" aria-labelledby="h-done" hidden>
+            <p class="received">Application received</p>
+            <h1 id="h-done" tabindex="-1">Got it.</h1>
+            <p class="lead">Your application is in. Check your inbox for the confirmation.</p>
+            <p class="next">Every week the Academy team reviews new applications and matches people with a team. You’ll hear from us within 7 days.</p>
+            <a class="btn-outline" id="instagram" href="https://www.instagram.com/saii.wu/" target="_blank" rel="noopener">Follow @saii.wu on Instagram</a>
+          </section>
+        </form>
+      </main>
+    </div>
+
+    <footer class="bar" id="bar">
+      <div class="bar-inner">
+        <button type="button" class="back" id="back" hidden>Back</button>
+        <button type="button" class="cta" id="next">
+          <span class="cta-label" id="next-label">Start</span>
+          <svg class="cta-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11m-4.5-4.5L14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="cta-busy" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </footer>
+
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <div class="sheet">
+        <h3 id="privacy-title">Privacy note</h3>
+        <dl>
+          <dt>Who</dt>
+          <dd>SAII, the student AI club at WU Vienna. Contact: <a href="mailto:contactsolutionsaii@gmail.com">contactsolutionsaii@gmail.com</a></dd>
+          <dt>What</dt>
+          <dd>The answers you give in this form.</dd>
+          <dt>Why</dt>
+          <dd>To review your application and match you with a team. We send you one confirmation email.</dd>
+          <dt>Where</dt>
+          <dd>A Google Sheet on the club’s Google account, open only to the team that reviews applications.</dd>
+          <dt>How long</dt>
+          <dd>12 months, or until you ask us to delete it. Email us and we delete your data.</dd>
+          <dt>Your rights</dt>
+          <dd>This is based on your consent (GDPR Art. 6(1)(a)). You can withdraw it, see or correct your data at any time.</dd>
+        </dl>
+        <button type="button" class="cta sheet-close" id="privacy-close">Got it</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

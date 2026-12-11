@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "join-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5173",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "mock-backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/mock-server.mjs"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "mock-backend-flaky",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/mock-server.mjs",
+        "--fail-first=2",
+        "--delay-ms=1500"
+      ],
+      "port": 8787
+    }
+  ]
+}

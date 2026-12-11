@@ -1,0 +1,24 @@
+{
+  "name": "saii-join",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAII join form: static page plus a Google Apps Script backend",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "gas:gen": "node scripts/gen-gas-options.mjs",
+    "gas:push": "npm run gas:gen && clasp push --force",
+    "pretest": "npm run gas:gen",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "@types/node": "^24.19.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}
