@@ -339,3 +339,36 @@ describe('scheduled jobs', () => {
     expect(cutoff.toISOString()).toBe('2025-12-11T12:00:00.000Z');
   });
 });
+
+describe('tidySheets_', () => {
+  function fakeSheet(id: number, name: string, hasData: boolean) {
+    return {
+      name,
+      getSheetId: () => id,
+      getLastRow: () => (hasData ? 3 : 0),
+      getLastColumn: () => (hasData ? 5 : 0),
+    };
+  }
+
+  it('drops empty tabs, keeps anything with data, and puts Applications first', () => {
+    const server = loadServer();
+    const main = fakeSheet(11, 'Applications', true);
+    const raw = fakeSheet(12, 'raw', false);
+    const sheets = [fakeSheet(0, 'Sheet1', false), main, raw, fakeSheet(13, 'Team notes', true)];
+    const deleted: string[] = [];
+    let active = '';
+    let movedTo = 0;
+    const ss = {
+      getSheets: () => sheets,
+      deleteSheet: (s: { name: string }) => void deleted.push(s.name),
+      setActiveSheet: (s: { name: string }) => void (active = s.name),
+      moveActiveSheet: (pos: number) => void (movedTo = pos),
+    };
+
+    server.tidySheets_(ss, main, raw);
+
+    expect(deleted).toEqual(['Sheet1']);
+    expect(active).toBe('Applications');
+    expect(movedTo).toBe(1);
+  });
+});

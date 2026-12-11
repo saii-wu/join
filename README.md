@@ -3,6 +3,7 @@
 The one way into SAII. QR codes at events, the Instagram bio, LinkedIn and the website all link here. The Academy team reviews applications every week and assigns people to Partners, Labs, Academy or Studio. Applicants never pick a team themselves.
 
 - Live: https://saii-wu.github.io/join/ (later saii.at/join)
+- QR codes live in `qr/`. Make one for another tag on a Mac (no installs): `swift scripts/qr.swift "https://saii-wu.github.io/join/?src=ig" qr/join-ig.png 1200`.
 - Tag the link with where people come from: `?src=kickoff`, `?src=ig`, `?src=linkedin`, `?src=site`. Lowercase letters, digits, `-` and `_`, up to 32 characters. No tag = `direct`.
 
 ## How it works

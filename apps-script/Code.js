@@ -459,6 +459,16 @@ function ensureSheet_(ss, name, headers) {
   return sheet;
 }
 
+/** Drops the empty tab Google adds to a new spreadsheet and puts Applications first. */
+function tidySheets_(ss, main, raw) {
+  ss.getSheets().forEach(function (s) {
+    var ours = s.getSheetId() === main.getSheetId() || s.getSheetId() === raw.getSheetId();
+    if (!ours && s.getLastRow() === 0 && s.getLastColumn() === 0) ss.deleteSheet(s);
+  });
+  ss.setActiveSheet(main);
+  ss.moveActiveSheet(1);
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -484,6 +494,7 @@ function setup() {
     SpreadsheetApp.newDataValidation().requireValueInList(TEAMS, true).setAllowInvalid(false).build()
   );
   sheet.getRange(1, 1, 1, COLUMNS.length).setBackground('#0B0C10').setFontColor('#FFFFFF');
+  tidySheets_(ss, sheet, raw);
   raw.hideSheet();
 
   var wanted = { processEmailQueue: true, purgeOld: true };
